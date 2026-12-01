@@ -41,9 +41,10 @@ PC.ANOVA <- applyANOVA(PC.scores_long,
            "Drug",
            "Score",
            "PC",
-           mapMTCadj,
+           "none", # Since we only care about the PCs that explain over 1.5% of the variation, there is less need to correct.
            nchar(mapLitter)>0
-           )
+           ) %>%
+  dplyr::select(-c(Sex_padj, Drug_padj, Sex_by_Drug_padj))
 PC.description <- PC.description %>% 
   merge(PC.ANOVA, by = "PC") %>%
   arrange(PC_sort)
