@@ -1,4 +1,4 @@
----
+--
 author: "Kate Konrad"
 date: "`r Sys.Date()`"
 output: html_document
@@ -325,20 +325,17 @@ PC.description %>%
     title = "PCs with a significant ANOVA covariate (nested model)"
   ) %>%
   tab_spanner(
-    label = "ANOVA p-values and MTC p-values*",
-    columns = c(Sex_p, Sex_padj, Drug_p, Drug_padj, Sex_by_Drug_p, Sex_by_Drug_padj)
+    label = "ANOVA p-values",
+    columns = c(Sex_p, Drug_p, Sex_by_Drug_p)
   ) %>%
   cols_label(
     Percent_Var_Explained = "% Variation Explained",
     Sex_p = "Sex",
     Drug_p = mapDrug,
-    Sex_by_Drug_p = paste("Sex x", mapDrug, sep = " "),
-    Sex_padj = paste("Sex, ", mapMTCadj, sep = ""),
-    Drug_padj = paste(mapDrug, mapMTCadj, sep = ", "),
-    Sex_by_Drug_padj = paste("Sex x", mapDrug, ", ", mapMTCadj, sep = " ")
+    Sex_by_Drug_p = paste("Sex x", mapDrug, sep = " ")
   ) %>%
   fmt_percent(columns = Percent_Var_Explained, decimals = 1) %>%
-  fmt(columns = c("Sex_p", "Drug_p", "Sex_by_Drug_p", "Sex_padj", "Drug_padj", "Sex_by_Drug_padj"),
+  fmt(columns = c("Sex_p", "Drug_p", "Sex_by_Drug_p"),
       fns = function(x){
     sapply(x, function (val) {
       if (is.na(val)) { return(NA)}
@@ -361,35 +358,8 @@ PC.description %>%
     style = list( cell_text(weight = "bold")),
     locations = cells_body(columns = Sex_by_Drug_p, rows = Sex_by_Drug_p < 0.05)
   ) %>%
-  tab_style(
-    style = list( cell_text(weight = "lighter", style = "italic")),
-    locations = cells_body(columns = Sex_padj)
-  ) %>%
-  tab_style(
-    style = list( cell_text(weight = "lighter", style = "italic")),
-    locations = cells_body(columns = Drug_padj)
-  ) %>%
-  tab_style(
-    style = list( cell_text(weight = "lighter", style = "italic")),
-    locations = cells_body(columns = Sex_by_Drug_padj)
-  ) %>%
-  tab_style(
-    style = list( cell_text(weight = "bold", style = "italic")),
-    locations = cells_body(columns = Sex_padj, rows = Sex_padj < 0.05)
-  ) %>%
-  tab_style(
-    style = list( cell_text(weight = "bold", style = "italic")),
-    locations = cells_body(columns = Drug_padj, rows = Drug_padj < 0.05)
-  ) %>%
-  tab_style(
-    style = list( cell_text(weight = "bold", style = "italic")),
-    locations = cells_body(columns = Sex_by_Drug_padj, rows = Sex_by_Drug_padj < 0.05)
-  ) %>%
   tab_footnote(
     footnote = paste("Shaded rows indicate that the % of variation explained by the PC is greater than ", PCvariationThreshold, "%, and their score and loading plots will be shown below.", sep = "")
-  ) %>%
-  tab_footnote(
-    footnote = paste("* Multiple Testing Corrections were applied to each covariate across the variables. Interaction p-values were grouped across the interaction models. Main effect p-values were groups across the final model, whether interaction or additive (see footnote below). The ", mapMTCadj, " procedure was used here.", sep = "")
   ) %>%
   tab_footnote(
     footnote = paste("Bolded cells indicate a p-value less than 0.05.")
@@ -418,17 +388,14 @@ PC.description %>%
     sum_Percent = "Cumulative % of Variation explained",
     Sex_p = "Sex",
     Drug_p = mapDrug,
-    Sex_by_Drug_p = paste("Sex x", mapDrug, sep = " "),
-    Sex_padj = paste("Sex, ", mapMTCadj, sep = ""),
-    Drug_padj = paste(mapDrug, mapMTCadj, sep = ", "),
-    Sex_by_Drug_padj = paste("Sex x", mapDrug, ", ", mapMTCadj, sep = " ")
+    Sex_by_Drug_p = paste("Sex x", mapDrug, sep = " ")
   ) %>%
   tab_spanner(
-    label = "ANOVA p-values and MTC p-values*",
-    columns = c(Sex_p, Sex_padj, Drug_p, Drug_padj, Sex_by_Drug_p, Sex_by_Drug_padj)
+    label = "ANOVA p-values",
+    columns = c(Sex_p, Drug_p, Sex_by_Drug_p)
   ) %>%
   fmt_percent(columns = c("Percent_Var_Explained", "sum_Percent"), decimals = 1) %>%
-  fmt(columns = c("Sex_p", "Drug_p", "Sex_by_Drug_p", "Sex_padj", "Drug_padj", "Sex_by_Drug_padj"),
+  fmt(columns = c("Sex_p", "Drug_p", "Sex_by_Drug_p"),
       fns = function(x){
     sapply(x, function (val) {
       if (is.na(val)) { return(NA)}
@@ -451,35 +418,8 @@ PC.description %>%
     style = list( cell_text(weight = "bold")),
     locations = cells_body(columns = Sex_by_Drug_p, rows = Sex_by_Drug_p < 0.05)
   ) %>%
-  tab_style(
-    style = list( cell_text(weight = "lighter", style = "italic")),
-    locations = cells_body(columns = Sex_padj)
-  ) %>%
-  tab_style(
-    style = list( cell_text(weight = "lighter", style = "italic")),
-    locations = cells_body(columns = Drug_padj)
-  ) %>%
-  tab_style(
-    style = list( cell_text(weight = "lighter", style = "italic")),
-    locations = cells_body(columns = Sex_by_Drug_padj)
-  ) %>%
-  tab_style(
-    style = list( cell_text(weight = "bold", style = "italic")),
-    locations = cells_body(columns = Sex_padj, rows = Sex_padj < 0.05)
-  ) %>%
-  tab_style(
-    style = list( cell_text(weight = "bold", style = "italic")),
-    locations = cells_body(columns = Drug_padj, rows = Drug_padj < 0.05)
-  ) %>%
-  tab_style(
-    style = list( cell_text(weight = "bold", style = "italic")),
-    locations = cells_body(columns = Sex_by_Drug_padj, rows = Sex_by_Drug_padj < 0.05)
-  ) %>%
   tab_footnote(
     footnote = paste("Shaded rows indicate that the % of variation explained by the PC is greater than ", PCvariationThreshold, "%, and their score and loading plots will be shown below.", sep = "")
-  ) %>%
-  tab_footnote(
-    footnote = paste("* Multiple Testing Corrections were applied to each covariate across the variables. Interaction p-values were grouped across the interaction models. Main effect p-values were groups across the final model, whether interaction or additive (see footnote below). The ", mapMTCadj, " procedure was used here.", sep = "")
   ) %>%
   tab_footnote(
     footnote = paste("Bolded cells indicate a p-value less than 0.05.")
@@ -495,7 +435,6 @@ PC.description %>%
 PC.pairwise.format <- as.data.frame(PC.pairwise %>%
     filter(PC.description$Sex_p <= 0.05 | PC.description$Drug_p <= 0.05 | PC.description$Sex_by_Drug_p <= 0.05,
            Percent_Var_Explained > PCvariationThreshold) %>%
-    dplyr::select(-c(Sex_padj, Drug_padj, Sex_by_Drug_padj)) %>%
     mutate(Percent_Var_Explained = paste(round(Percent_Var_Explained, 2), "%", sep = ""),
            Sex_p = as.character(round(Sex_p, 3)),
            Drug_p = as.character(round(Drug_p, 3)),
@@ -717,7 +656,7 @@ These ANOVAs, run on the principal components, were done after the adjustments. 
 ```{r}
 if(nchar(mapLitter)>0){
   PC.description %>% 
-    dplyr::select(-c(PC_sort, Sex_padj, Drug_padj, Sex_by_Drug_padj)) %>%
+    dplyr::select(-c(PC_sort)) %>%
     mutate(RE_percent = paste(round(RE_percent, 2), "%", sep = "")) %>%
     gt() %>%
     fmt_number(columns = c("Percent_Var_Explained", "Sex_p", "Drug_p", "Sex_by_Drug_p"), decimals = 2) %>%
